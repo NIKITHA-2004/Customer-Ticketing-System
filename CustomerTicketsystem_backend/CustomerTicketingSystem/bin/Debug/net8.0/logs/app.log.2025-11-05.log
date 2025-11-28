@@ -1,0 +1,26 @@
+[2025-11-05 20:21:40,119] INFO  [1] Microsoft.Hosting.Lifetime ((null)) - Now listening on: https://localhost:7194
+[2025-11-05 20:21:40,194] INFO  [1] Microsoft.Hosting.Lifetime ((null)) - Now listening on: http://localhost:5130
+[2025-11-05 20:21:40,291] INFO  [1] Microsoft.Hosting.Lifetime ((null)) - Application started. Press Ctrl+C to shut down.
+[2025-11-05 20:21:40,300] INFO  [1] Microsoft.Hosting.Lifetime ((null)) - Hosting environment: Development
+[2025-11-05 20:21:40,307] INFO  [1] Microsoft.Hosting.Lifetime ((null)) - Content root path: D:\Downloads\CustomerTicketingSystem\CustomerTicketingSystem
+[2025-11-05 20:22:10,607] INFO  [.NET TP Worker] CustomerTicketingSystem.Controllers.AuthController ((null)) - Login attempt for email: user1@example.com
+[2025-11-05 20:22:13,754] INFO  [.NET TP Worker] Microsoft.EntityFrameworkCore.Database.Command ((null)) - Executed DbCommand (408ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='Text', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+[2025-11-05 20:22:14,190] INFO  [.NET TP Worker] Microsoft.EntityFrameworkCore.Database.Command ((null)) - Executed DbCommand (15ms) [Parameters=[@__identityUser_Id_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+SELECT TOP(1) [u].[UserId], [u].[Email], [u].[IdentityUserId], [u].[IsActive], [u].[Name], [u].[PasswordHash], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[IdentityUserId] = @__identityUser_Id_0
+[2025-11-05 20:22:14,382] INFO  [.NET TP Worker] Microsoft.EntityFrameworkCore.Database.Command ((null)) - Executed DbCommand (15ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='Text', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+[2025-11-05 20:22:14,436] INFO  [.NET TP Worker] CustomerTicketingSystem.Controllers.AuthController ((null)) - Login successful for user1@example.com
+[2025-11-05 20:24:54,164] INFO  [.NET TP Worker] Microsoft.EntityFrameworkCore.Database.Command ((null)) - Executed DbCommand (130ms) [Parameters=[@p0='?' (DbType = DateTime2), @p1='?' (DbType = Int32), @p2='?' (DbType = Int32), @p3='?' (DbType = DateTime2), @p4='?' (Size = 1000), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (Size = 300)], CommandType='Text', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Tickets] ([AssignedDate], [AssignedTo], [CreatedBy], [CreatedDate], [Description], [Priority], [Status], [Title])
+OUTPUT INSERTED.[TicketId]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
